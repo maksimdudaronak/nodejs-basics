@@ -1,10 +1,13 @@
 import fs from 'node:fs/promises';
 import { constants } from 'node:fs';
 import path from "node:path";
+import { fileURLToPath } from 'node:url';
 
-const rename = async (oldPath = './files/wrongFilename.txt', newPath= './files/properFilename.md') => {
-    const resolvedPathOld = path.resolve(oldPath);
-    const resolvedPathNew = path.resolve(newPath);
+const rename = async (oldPath = 'files/wrongFilename.txt', newPath= 'files/properFilename.md') => {
+    const __filename = fileURLToPath(import.meta.url);
+    const __dirname = path.dirname(__filename);
+    const resolvedPathOld = path.join(__dirname, oldPath);
+    const resolvedPathNew = path.join(__dirname, newPath);
 
     try {
         await fs.access(resolvedPathNew, constants.F_OK);

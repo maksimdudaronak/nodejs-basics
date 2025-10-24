@@ -1,8 +1,11 @@
 import fs from 'node:fs/promises';
 import path from "node:path";
+import { fileURLToPath } from 'node:url';
 
-const remove = async (filePath = './files/fileToRemove.txt') => {
-    const pathFile = path.resolve(filePath);
+const remove = async (filePath = 'files/fileToRemove.txt') => {
+    const __filename = fileURLToPath(import.meta.url);
+    const __dirname = path.dirname(__filename);
+    const pathFile = path.join(__dirname, filePath);
 
     try {
         await fs.unlink(pathFile);

@@ -1,9 +1,13 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const copy = async (src = './files', dest = './files_copy', isRoot = true) => {
-    const resolvedSrc = path.resolve(src);
-    const resolvedDest = path.resolve(dest);
+const copy = async (src = 'files', dest = 'files_copy', isRoot = true) => {
+    const __filepath = fileURLToPath(import.meta.url);
+    const __dirname = path.dirname(__filepath);
+
+    const resolvedSrc = path.join(__dirname, src);
+    const resolvedDest = path.join (__dirname, dest);
 
     if (isRoot) {
         try {
